@@ -1,0 +1,1824 @@
+/* ==========================================================================
+   Nor Umayah — Data Analyst Portfolio
+   ========================================================================== */
+
+:root {
+  --gradient: linear-gradient(45deg, #A281FF 10%, #EB8280 33%, #EBBF9A 66%, #89D0FF 90%);
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0f;
+  --text-primary: #FFFFFF;
+  --text-muted: #96BBFF;
+  --text-dim: rgba(255, 255, 255, 0.55);
+
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+
+  --container: 1200px;
+  --edge: clamp(20px, 5vw, 72px);
+  --nav-height: 78px; /* matches the fixed nav's rendered height; used for scroll-margin-top below */
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* Lives on the root element (not body): the used value here propagates
+     to the viewport itself per the CSS Overflow spec, so it stays the true
+     scroller. Putting overflow-x:hidden on body instead makes the browser
+     auto-compute body's overflow-y to "auto" (the two axes are
+     interdependent), silently turning body into its own scroll container
+     that never actually scrolls (it has no constrained height) -- which
+     breaks position:sticky for every descendant, since sticky resolves
+     against the nearest scrolling ancestor. */
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+::selection {
+  background: #A281FF;
+  color: #000;
+}
+
+/* subtle grain so flat black doesn't look dead on large monitors */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Typography helpers
+   ========================================================================== */
+
+.label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.02;
+  margin: 0 0 48px;
+  letter-spacing: -0.01em;
+}
+
+section { position: relative; }
+
+/* Keeps anchor-link/hash navigation (#about, #projects, etc.) from landing
+   with the section's top edge -- and therefore its heading -- behind the
+   fixed nav. Applied to both <section> and the <footer> landmark since
+   #contact is a footer, not a section. */
+section,
+footer {
+  scroll-margin-top: var(--nav-height);
+}
+
+/* ==========================================================================
+   Reusable: Gradient Button
+   ========================================================================== */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 500;
+  background: #000;
+  color: #fff;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  isolation: isolate;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--gradient);
+  z-index: -1;
+}
+
+.btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 24px -4px rgba(162, 129, 255, 0.55), 0 0 24px -4px rgba(137, 208, 255, 0.4);
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn--sm {
+  padding: 9px 20px;
+  font-size: 10px;
+}
+
+.btn--ghost {
+  background: transparent;
+}
+
+.btn--ghost::before {
+  inset: 0;
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.btn--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Reusable: Pill Badge
+   ========================================================================== */
+
+.pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+}
+
+.pill--outline {
+  background: transparent;
+  position: relative;
+  border: none;
+  padding: 7px 18px 7px 17px;
+}
+
+.pill--outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.pill--lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 12px 24px;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pill__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Primary/core tools: solid gradient fill at rest, not just on hover */
+.pill--primary {
+  border-color: transparent;
+  background-image: var(--gradient);
+  color: var(--bg-primary);
+  font-weight: 700;
+}
+
+.pill--primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 24px -4px rgba(162, 129, 255, 0.55), 0 0 24px -4px rgba(137, 208, 255, 0.4);
+}
+
+/* Supporting skills: dark fill + a gradient border (reusing the inset -1px
+   masked ::before technique from the card components) instead of a flat
+   gray border. */
+.pill--supporting {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pill--supporting::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient);
+  opacity: 0.55;
+  transition: opacity 0.2s ease, padding 0.2s ease;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.pill--supporting:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.pill--supporting:hover::before {
+  opacity: 1;
+  padding: 1.5px;
+}
+
+/* ==========================================================================
+   Reusable: Tilted Card
+   ========================================================================== */
+
+.tilt-card {
+  position: relative;
+  width: min(420px, 80vw);
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  transform: perspective(900px) rotateX(7.5deg) rotateY(-15deg) rotateZ(5deg);
+  transition: transform 0.5s ease;
+}
+
+.tilt-card:hover {
+  transform: perspective(900px) rotateX(4deg) rotateY(-8deg) rotateZ(2deg) scale(1.02);
+}
+
+.tilt-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--gradient);
+  border-radius: inherit;
+  z-index: -1;
+  filter: blur(14px);
+  opacity: 0.7;
+}
+
+.tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.tilt-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tilt-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.85) 100%);
+}
+
+.tilt-card__caption {
+  position: absolute;
+  left: 22px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tilt-card__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.tilt-card__role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Nav
+   ========================================================================== */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px var(--edge);
+  background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+}
+
+.nav__brand {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-size: 13px;
+}
+
+.nav__links {
+  display: flex;
+  gap: 32px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.nav__links a {
+  color: var(--text-dim);
+  transition: color 0.2s ease;
+}
+
+.nav__links a:hover { color: #fff; }
+
+.nav__cta { display: inline-flex; }
+
+@media (max-width: 720px) {
+  .nav__links { display: none; }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 120px var(--edge) 80px;
+}
+
+.hero__reel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0.55;
+}
+
+.hero__reel-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  will-change: transform;
+}
+
+.reel-card {
+  position: relative;
+  width: 220px;
+  height: 300px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.reel-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient);
+  opacity: 0.18;
+}
+
+.reel-card__label {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.7);
+}
+
+.reel-card:nth-child(odd)  { transform: rotate(-4deg) translateY(-10px); }
+.reel-card:nth-child(even) { transform: rotate(3deg) translateY(14px); }
+.reel-card:nth-child(3n)   { transform: rotate(-2deg) translateY(6px); }
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.95) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(40px, 12vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 18px 0 20px;
+}
+
+.hero__tagline {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: clamp(11px, 1.4vw, 14px);
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin: 0 0 40px;
+}
+
+.hero__cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero__scroll-cue {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 36px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  z-index: 2;
+}
+
+.hero__scroll-cue span {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  background: var(--text-muted);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: scrollcue 1.6s ease infinite;
+}
+
+@keyframes scrollcue {
+  0%   { transform: translate(-50%, 0); opacity: 1; }
+  70%  { opacity: 0; }
+  100% { transform: translate(-50%, 10px); opacity: 0; }
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+
+.about {
+  padding: 140px var(--edge);
+  background: var(--bg-secondary);
+}
+
+.about__grid {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.about__lead {
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.5;
+  margin: 0 0 24px;
+  font-weight: 500;
+}
+
+.about__body {
+  color: var(--text-dim);
+  font-size: 15px;
+  margin: 0 0 18px;
+}
+
+.about__stats {
+  display: flex;
+  gap: 36px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about__stat-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about__stat-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.about__photo-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .about__photo-wrap { order: -1; }
+}
+
+/* ==========================================================================
+   Projects / 3D Ring Carousel
+   ========================================================================== */
+
+.projects {
+  padding: 140px 0;
+  background: var(--bg-primary);
+  --ring-card-w: clamp(200px, 24vw, 300px);
+}
+
+.projects__header {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+
+.ring-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 48px);
+  padding: 0 var(--edge);
+  margin-top: 48px;
+}
+
+.ring-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: clamp(340px, 42vw, 520px);
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Positioning shell: carries the static rotateY(angle) translateZ(radius)
+   that places a card on the ring. Kept separate from .ring-card so the
+   card's own per-frame billboard counter-rotation (in JS) never has to
+   fight the placement transform -- see the JS comment on the slot/card
+   split for why cards need to always face the camera. */
+.ring-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ring-card-w);
+  aspect-ratio: 16 / 10;
+  margin-left: calc(var(--ring-card-w) / -2);
+  margin-top: calc(var(--ring-card-w) * 10 / 16 / -2);
+  transform-style: preserve-3d;
+}
+
+.ring-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: #08080c;
+  padding: 0;
+  cursor: default;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  -webkit-user-drag: none;
+  user-select: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ring-card.is-active {
+  cursor: pointer;
+  border-color: rgba(255,255,255,0.3);
+  box-shadow: 0 0 32px -8px rgba(162, 129, 255, 0.45), 0 0 32px -8px rgba(137, 208, 255, 0.35);
+}
+
+.ring-card:focus-visible {
+  outline: 2px solid #89D0FF;
+  outline-offset: 2px;
+}
+
+.ring-card__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 22%, var(--card-tint-a) 0%, transparent 48%),
+    radial-gradient(circle at 85% 78%, var(--card-tint-b) 0%, transparent 52%),
+    #08080c;
+  opacity: 0.85;
+}
+
+.ring-card__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mix-blend-mode: overlay;
+}
+
+.ring-card__index {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(36px, 5vw, 52px);
+  color: rgba(255,255,255,0.1);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ring-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+}
+
+.ring-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 42%, rgba(0,0,0,0.9) 100%);
+}
+
+.ring-card__body {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+}
+
+.ring-card__title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(14px, 1.5vw, 18px);
+  line-height: 1.15;
+  margin: 0 0 4px;
+}
+
+.ring-card__desc {
+  display: block;
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ring-nav {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ring-nav__btn {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #000;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ring-nav__btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--gradient);
+  z-index: -1;
+}
+
+.ring-nav__btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px -4px rgba(162, 129, 255, 0.55), 0 0 20px -4px rgba(137, 208, 255, 0.4);
+}
+
+.ring-nav__btn:active {
+  transform: scale(0.94);
+}
+
+@media (max-width: 720px) {
+  .ring-carousel {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .ring-stage {
+    /* In a column flex container, flex:1 1 auto only governs height, and
+       align-items:center (inherited from the base rule) collapses a child
+       with no explicit width to its intrinsic size -- which is 0 here since
+       .ring's contents are all absolutely positioned. Force full width. */
+    width: 100%;
+  }
+  .ring-nav {
+    flex-direction: row;
+  }
+}
+
+/* ==========================================================================
+   Project Detail Modal
+   ========================================================================== */
+
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.project-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.project-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+}
+
+.project-modal__panel {
+  position: relative;
+  width: min(480px, 100%);
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 44px 32px 32px;
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-modal.is-open .project-modal__panel {
+  transform: translateY(0) scale(1);
+}
+
+.project-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-modal__close:hover {
+  border-color: transparent;
+  background-image: var(--gradient);
+  color: #000;
+  transform: rotate(90deg);
+}
+
+.project-modal__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.15;
+  margin: 16px 0 12px;
+}
+
+.project-modal__desc {
+  color: var(--text-dim);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Project modal layout: wider 2-column panel (tilting image frame +   */
+/* info column), close button moved to bottom-center instead of the    */
+/* corner. Scoped to --project so the certificate lightbox (which       */
+/* reuses the same base .project-modal classes) is unaffected.          */
+/* ---------------------------------------------------------------- */
+
+.project-modal__panel--project {
+  width: min(960px, 100%);
+  padding: clamp(24px, 4vw, 40px);
+  padding-bottom: 84px; /* room for the bottom-center close button */
+}
+
+.project-modal__grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(24px, 3vw, 40px);
+  align-items: center;
+  perspective: 800px; /* gives the frame's rotateX/rotateY real depth */
+}
+
+/* Same gradient-border/glow technique as .tilt-card in About Me, just
+   without its fixed rotation -- this frame's transform is driven by the
+   cursor-tilt JS instead, so only the border/glow styling is reused. */
+.project-modal__frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
+.project-modal__frame::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--gradient);
+  border-radius: inherit;
+  z-index: -1;
+  filter: blur(14px);
+  opacity: 0.6;
+}
+
+.project-modal__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.project-modal__frame-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, var(--card-tint-a) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, var(--card-tint-b) 0%, transparent 55%),
+    #08080c;
+}
+
+.project-modal__frame-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mix-blend-mode: overlay;
+}
+
+.project-modal__info .project-modal__title {
+  margin: 12px 0 6px;
+}
+
+.project-modal__tagline {
+  font-weight: 700;
+  font-size: clamp(14px, 1.6vw, 16px);
+  color: var(--text-primary);
+  margin: 0 0 14px;
+}
+
+.project-modal__info .project-modal__desc {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+
+.project-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.project-modal__icon-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.project-modal__icon-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.project-modal__icon-link:hover {
+  border-color: transparent;
+  background-image: var(--gradient);
+  color: #000;
+  transform: scale(1.06);
+}
+
+.project-modal__close--bottom {
+  top: auto;
+  right: auto;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.project-modal__close--bottom:hover {
+  transform: translateX(-50%) rotate(90deg);
+}
+
+@media (max-width: 720px) {
+  .project-modal__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Skills
+   ========================================================================== */
+
+.skills {
+  padding: 110px var(--edge);
+  background: var(--bg-secondary);
+  text-align: center;
+}
+
+.skills .section-title { margin-bottom: 40px; }
+
+.skills__groups {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 40px);
+}
+
+.skills__group-label {
+  display: block;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.skills__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 11px;
+}
+
+/* ==========================================================================
+   Organization Experience & Certifications
+   ========================================================================== */
+
+.experience {
+  padding: 140px var(--edge);
+  background: var(--bg-primary);
+}
+
+.experience__header {
+  max-width: var(--container);
+  margin: 0 auto 64px;
+}
+
+/* ---------------------------------------------------------------- */
+/* D1: Organization experience (timeline + activity photo grid)      */
+/* ---------------------------------------------------------------- */
+
+.org-exp {
+  max-width: var(--container);
+  margin: 0 auto 80px;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(24px, 3vw, 40px);
+  align-items: start;
+}
+
+.org-exp__timeline {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.org-exp__timeline > .label {
+  display: block;
+  margin-bottom: 28px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: #89D0FF;
+  opacity: 0.6;
+}
+
+.timeline-entry {
+  position: relative;
+}
+
+.timeline-entry + .timeline-entry {
+  margin-top: clamp(32px, 4vw, 40px);
+}
+
+.timeline-entry__dot {
+  position: absolute;
+  left: -32px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #89D0FF;
+  box-shadow: 0 0 0 3px rgba(137, 208, 255, 0.18);
+}
+
+.timeline-entry__title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(16px, 1.8vw, 18px);
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.timeline-entry__org {
+  display: block;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* Entries with no yearGroups (nothing to expand): a plain static row */
+.timeline-entry--static .timeline-entry__headtext {
+  padding-top: 2px;
+}
+
+/* Entries with yearGroups: the whole header row is a button */
+.timeline-entry__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timeline-entry__headtext {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-entry__chevron {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.timeline-entry__header[aria-expanded="true"] .timeline-entry__chevron {
+  transform: rotate(180deg);
+}
+
+/* CSS-grid 0fr/1fr trick: animates height without display:none, which
+   can't be transitioned, and without measuring/animating actual pixel
+   heights in JS. */
+.timeline-entry__content-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.timeline-entry__content-wrap.is-open {
+  grid-template-rows: 1fr;
+}
+
+.timeline-entry__content {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.timeline-entry__year-group {
+  padding-top: 16px;
+}
+
+.timeline-entry__year-group + .timeline-entry__year-group {
+  margin-top: 16px;
+}
+
+.timeline-entry__year {
+  display: block;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.timeline-entry__list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-entry__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.activity-icons {
+  flex: 0 0 auto;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.activity-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.activity-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.activity-icon:hover {
+  color: #89D0FF;
+  border-color: rgba(137, 208, 255, 0.4);
+  background: rgba(137, 208, 255, 0.1);
+}
+
+.timeline-entry__achievement {
+  position: relative;
+  isolation: isolate;
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px 7px 12px;
+  border-radius: 999px;
+  background: linear-gradient(45deg, rgba(162, 129, 255, 0.16), rgba(137, 208, 255, 0.16));
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.timeline-entry__achievement::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient);
+  opacity: 0.7;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.timeline-entry__achievement-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: #EBBF9A;
+}
+
+.timeline-entry__achievement-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.achievement-files {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.achievement-file-link {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.achievement-file-link:hover,
+.achievement-file-link:focus-visible {
+  border-color: transparent;
+  background-image: var(--gradient);
+  color: #000;
+  transform: scale(1.08);
+}
+
+.org-exp__photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  /* The accordion column can grow much taller than this photo grid; sticky
+     keeps it in view while scrolling instead of leaving a large empty gap
+     below it once the accordion has scrolled past. */
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  align-self: start;
+}
+
+.photo-slot {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.photo-slot:hover {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .org-exp {
+    grid-template-columns: 1fr;
+  }
+
+  .org-exp__photos {
+    /* stacked to one column on mobile, so sticky no longer makes sense */
+    position: static;
+    top: auto;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* D2: Award & Certificate grid                                      */
+/* ---------------------------------------------------------------- */
+
+.cert-block {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.cert-block > .label {
+  display: block;
+  margin-bottom: 24px;
+}
+
+.cert-groups {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 48px);
+}
+
+.cert-year-group__label {
+  display: block;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.cert-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.3s ease;
+}
+
+.cert-card:hover,
+.cert-card:focus-visible {
+  transform: translateY(-4px);
+}
+
+.cert-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cert-card:hover::before,
+.cert-card:focus-visible::before {
+  opacity: 1;
+}
+
+.cert-card:focus-visible {
+  outline: 2px solid #89D0FF;
+  outline-offset: 2px;
+}
+
+.cert-card__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-secondary);
+}
+
+/* Placeholder (no certificateFile matched): a radial-gradient tint drawn
+   from the --gradient stops, varied per grid position via nth-child so
+   four cards in a row don't look identical. */
+.cert-card--placeholder:nth-child(4n + 1) .cert-card__bg {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(162, 129, 255, 0.25), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(137, 208, 255, 0.2), transparent 60%),
+    var(--bg-secondary);
+}
+
+.cert-card--placeholder:nth-child(4n + 2) .cert-card__bg {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(235, 130, 128, 0.25), transparent 60%),
+    radial-gradient(circle at 20% 80%, rgba(235, 191, 154, 0.2), transparent 60%),
+    var(--bg-secondary);
+}
+
+.cert-card--placeholder:nth-child(4n + 3) .cert-card__bg {
+  background:
+    radial-gradient(circle at 20% 80%, rgba(137, 208, 255, 0.25), transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(235, 130, 128, 0.2), transparent 60%),
+    var(--bg-secondary);
+}
+
+.cert-card--placeholder:nth-child(4n + 4) .cert-card__bg {
+  background:
+    radial-gradient(circle at 80% 80%, rgba(235, 191, 154, 0.25), transparent 60%),
+    radial-gradient(circle at 20% 20%, rgba(162, 129, 255, 0.2), transparent 60%),
+    var(--bg-secondary);
+}
+
+.cert-card__placeholder-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.cert-card__placeholder-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cert-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Real certificate photos: dial back saturation a touch so each
+   committee's wildly different art style (pixel art, neon, gold-foil...)
+   sits more comfortably inside the same dark theme. */
+.cert-card__img--photo {
+  filter: saturate(0.85);
+}
+
+/* Extra full-coverage wash on top of real photos, in addition to the
+   bottom label-readability overlay below -- dampens how much each
+   certificate's own color palette fights the others in the grid. */
+.cert-card__wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.cert-card--pdf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cert-card__pdf-icon {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  color: #89D0FF;
+  transform: translateY(-10px);
+}
+
+.cert-card__pdf-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cert-card__pdf-tag {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% + 26px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.cert-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.cert-card__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .cert-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------------- */
+/* D3: Certificate of Competence (featured)                          */
+/* ---------------------------------------------------------------- */
+
+.cert-featured {
+  max-width: var(--container);
+  margin: 56px auto 0;
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  border-left: 3px solid #89D0FF;
+  padding: clamp(24px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.cert-featured__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.15;
+  margin: 16px 0 8px;
+}
+
+.cert-featured__sub {
+  font-size: clamp(14px, 1.6vw, 16px);
+  color: var(--text-dim);
+  margin: 0 0 20px;
+}
+
+.cert-featured__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.cert-featured__thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 900px) {
+  .cert-featured {
+    grid-template-columns: 1fr;
+    padding: clamp(20px, 5vw, 32px);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Certificate lightbox: a wider variant of .project-modal__panel    */
+/* ---------------------------------------------------------------- */
+
+.project-modal__panel--cert {
+  width: min(640px, 100%);
+}
+
+.cert-modal__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cert-modal__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cert-modal__pdf-icon {
+  width: 72px;
+  height: 72px;
+  color: #89D0FF;
+}
+
+.cert-modal__pdf-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cert-modal__message {
+  color: var(--text-dim);
+  font-size: 14px;
+  margin: 16px 0 0;
+}
+
+.cert-modal__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  position: relative;
+  padding: 140px var(--edge) 40px;
+  background: var(--bg-primary);
+  overflow: hidden;
+  text-align: center;
+}
+
+.footer__glow {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 500px;
+  background: var(--gradient);
+  filter: blur(160px);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.footer__content {
+  position: relative;
+  z-index: 1;
+}
+
+.footer__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(32px, 6vw, 64px);
+  line-height: 1.02;
+  margin: 8px 0 40px;
+}
+
+.footer__links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.footer__bottom {
+  position: relative;
+  z-index: 1;
+  margin-top: 100px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 560px) {
+  .hero { padding-top: 100px; }
+  .hero__cta { flex-direction: column; width: 100%; }
+  .hero__cta .btn { width: 100%; }
+  .about, .projects, .skills, .footer { padding-left: 20px; padding-right: 20px; }
+  .footer__links { flex-direction: column; width: 100%; }
+  .footer__links .btn { width: 100%; }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero__reel-track { animation: none !important; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

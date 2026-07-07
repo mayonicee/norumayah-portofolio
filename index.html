@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nor Umayah — Data Analyst</title>
+<meta name="description" content="Portofolio Nor Umayah, Data Analyst.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#hero" class="nav__brand">Nor UMAYAH</a>
+  <nav class="nav__links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="btn btn--sm nav__cta">Hubungi Saya</a>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="hero__reel" aria-hidden="true">
+    <div class="hero__reel-track" id="heroReel"></div>
+  </div>
+  <div class="hero__scrim"></div>
+
+  <div class="hero__content">
+    <span class="pill pill--outline">Data Analyst</span>
+    <h1 class="hero__title">
+      NOR<br>UMAYAH
+    </h1>
+    <p class="hero__tagline">Turning raw data into decisions that matter</p>
+    <div class="hero__cta">
+      <a href="#projects" class="btn">Lihat Project</a>
+      <a href="#contact" class="btn btn--ghost">Hubungi Saya</a>
+    </div>
+  </div>
+
+  <div class="hero__scroll-cue" aria-hidden="true">
+    <span></span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="about__grid">
+    <div class="about__text">
+      <span class="label">About Me</span>
+      <p class="about__lead">
+        Halo, saya <strong>Nor Umayah</strong> 
+      
+      </p>
+      <p class="about__body">
+        Saat ini saya menempuh studi di President University dengan fokus pada data analytics,
+        database systems, machine learning, dan statistics. Saya terbiasa bekerja dengan Python
+        dan SQL untuk mengolah dan membersihkan data, PostgreSQL/MySQL sebagai database, serta
+        membangun dashboard interaktif menggunakan Streamlit dan Power BI.
+      </p>
+      <p class="about__body">
+        Selain akademik, saya aktif mengerjakan project nyata — mulai dari sistem deteksi anomali
+        berbasis AI untuk manufacturing quality monitoring, dashboard business intelligence untuk
+        analisis rental DVD yang terintegrasi dengan Local LLM (Ollama) dan Grok AI untuk natural
+        language query, hingga sistem manajemen antrian klinik berbasis web. Saya percaya data
+        yang baik bukan cuma soal angka yang benar, tapi soal insight yang actionable bagi yang
+        membacanya.
+      </p>
+      <div class="about__stats">
+        <div class="about__stat">
+          <span class="about__stat-num">3.7</span>
+          <span class="about__stat-label">GPA / Data Science</span>
+        </div>
+        <div class="about__stat">
+          <span class="about__stat-num">Python · SQL</span>
+          <span class="about__stat-label">Tools Utama</span>
+        </div>
+        <div class="about__stat">
+          <span class="about__stat-num">Streamlit · Power BI</span>
+          <span class="about__stat-label">Visualisasi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about__photo-wrap">
+      <div class="tilt-card">
+        <img src="assets/images/formalphoto.jpg" alt="Foto profil Nor Umayah" class="tilt-card__img">
+        <div class="tilt-card__overlay"></div>
+        <div class="tilt-card__caption">
+          <span class="tilt-card__name">Nor Umayah</span>
+          <span class="tilt-card__role">Data Analyst</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS / 3D RING CAROUSEL -->
+<section id="projects" class="projects">
+  <div class="projects__header">
+    <span class="label">Selected Work</span>
+    <h2 class="section-title">PROJECTS</h2>
+  </div>
+
+  <div class="ring-carousel">
+    <div class="ring-stage" id="ringStage">
+      <div class="ring" id="ring"></div>
+    </div>
+
+    <div class="ring-nav" id="ringNav">
+      <button type="button" class="ring-nav__btn" data-action="tilt-up" aria-label="Lihat dari atas">&uarr;</button>
+      <button type="button" class="ring-nav__btn" data-action="rotate-left" aria-label="Project sebelumnya">&larr;</button>
+      <button type="button" class="ring-nav__btn" data-action="rotate-right" aria-label="Project berikutnya">&rarr;</button>
+      <button type="button" class="ring-nav__btn" data-action="tilt-down" aria-label="Lihat dari bawah">&darr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills">
+  <span class="label">Tools &amp; Skills</span>
+  <h2 class="section-title">SKILLS</h2>
+  <div class="skills__groups">
+    <div class="skills__group">
+      <span class="skills__group-label">Programming Languages</span>
+      <div class="skills__pills">
+        <span class="pill pill--lg pill--primary">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/python/000000" alt="" aria-hidden="true">
+          Python
+        </span>
+        <span class="pill pill--lg pill--primary">SQL</span>
+        <span class="pill pill--lg pill--supporting">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/php/e5e5e5" alt="" aria-hidden="true">
+          PHP
+        </span>
+        <span class="pill pill--lg pill--supporting">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/openjdk/e5e5e5" alt="" aria-hidden="true">
+          Java
+        </span>
+      </div>
+    </div>
+    <div class="skills__group">
+      <span class="skills__group-label">Databases</span>
+      <div class="skills__pills">
+        <span class="pill pill--lg pill--primary">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/postgresql/000000" alt="" aria-hidden="true">
+          PostgreSQL
+        </span>
+        <span class="pill pill--lg pill--supporting">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/mysql/e5e5e5" alt="" aria-hidden="true">
+          MySQL
+        </span>
+      </div>
+    </div>
+    <div class="skills__group">
+      <span class="skills__group-label">Data Analytics &amp; Visualization</span>
+      <div class="skills__pills">
+        <span class="pill pill--lg pill--primary">Power BI</span>
+        <span class="pill pill--lg pill--supporting">Excel</span>
+        <span class="pill pill--lg pill--supporting">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/pandas/e5e5e5" alt="" aria-hidden="true">
+          Pandas
+        </span>
+        <span class="pill pill--lg pill--supporting">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/numpy/e5e5e5" alt="" aria-hidden="true">
+          NumPy
+        </span>
+        <span class="pill pill--lg pill--supporting">Matplotlib</span>
+      </div>
+    </div>
+    <div class="skills__group">
+      <span class="skills__group-label">AI &amp; Machine Learning</span>
+      <div class="skills__pills">
+        <span class="pill pill--lg pill--primary">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/scikitlearn/000000" alt="" aria-hidden="true">
+          Scikit-learn
+        </span>
+        <span class="pill pill--lg pill--supporting">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/ollama/e5e5e5" alt="" aria-hidden="true">
+          Ollama (Local LLM)
+        </span>
+        <span class="pill pill--lg pill--supporting">Grok AI</span>
+      </div>
+    </div>
+    <div class="skills__group">
+      <span class="skills__group-label">Tools &amp; Platforms</span>
+      <div class="skills__pills">
+        <span class="pill pill--lg pill--primary">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/streamlit/000000" alt="" aria-hidden="true">
+          Streamlit
+        </span>
+        <span class="pill pill--lg pill--supporting">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/git/e5e5e5" alt="" aria-hidden="true">
+          Git
+        </span>
+        <span class="pill pill--lg pill--supporting">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/github/e5e5e5" alt="" aria-hidden="true">
+          GitHub
+        </span>
+        <span class="pill pill--lg pill--supporting">VS Code</span>
+        <span class="pill pill--lg pill--supporting">
+          <img class="pill__icon" src="https://cdn.simpleicons.org/jupyter/e5e5e5" alt="" aria-hidden="true">
+          Jupyter Notebook
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZATION EXPERIENCE & CERTIFICATIONS -->
+<section id="experience" class="experience">
+  <div class="experience__header">
+    <span class="label">Organization Experience &amp; Certifications</span>
+  </div>
+
+  <!-- D1: Organization Experience -->
+  <div class="org-exp">
+    <div class="org-exp__timeline">
+      <span class="label">Organization Experience</span>
+
+      <div class="timeline" id="orgTimeline"></div>
+    </div>
+
+    <div class="org-exp__photos">
+      <img class="photo-slot" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20150%22%3E%3Crect%20width%3D%22200%22%20height%3D%22150%22%20fill%3D%22%231a1a22%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23555b6e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M60%2055a10%2010%200%200%201%2010-10h8l6-9a10%2010%200%200%201%208-4h16a10%2010%200%200%201%208%204l6%209h8a10%2010%200%200%201%2010%2010v55a10%2010%200%200%201-10%2010H70a10%2010%200%200%201-10-10Z%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2288%22%20r%3D%2220%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="Foto kegiatan Koordinator Divisi Riset &amp; Data — rapat kerja himpunan">
+      <img class="photo-slot" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20150%22%3E%3Crect%20width%3D%22200%22%20height%3D%22150%22%20fill%3D%22%231a1a22%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23555b6e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M60%2055a10%2010%200%200%201%2010-10h8l6-9a10%2010%200%200%201%208-4h16a10%2010%200%200%201%208%204l6%209h8a10%2010%200%200%201%2010%2010v55a10%2010%200%200%201-10%2010H70a10%2010%200%200%201-10-10Z%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2288%22%20r%3D%2220%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="Foto kegiatan sosialisasi program kerja Divisi Riset &amp; Data">
+      <img class="photo-slot" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20150%22%3E%3Crect%20width%3D%22200%22%20height%3D%22150%22%20fill%3D%22%231a1a22%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23555b6e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M60%2055a10%2010%200%200%201%2010-10h8l6-9a10%2010%200%200%201%208-4h16a10%2010%200%200%201%208%204l6%209h8a10%2010%200%200%201%2010%2010v55a10%2010%200%200%201-10%2010H70a10%2010%200%200%201-10-10Z%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2288%22%20r%3D%2220%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="Foto dokumentasi survei kepuasan anggota himpunan">
+      <img class="photo-slot" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20150%22%3E%3Crect%20width%3D%22200%22%20height%3D%22150%22%20fill%3D%22%231a1a22%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23555b6e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M60%2055a10%2010%200%200%201%2010-10h8l6-9a10%2010%200%200%201%208-4h16a10%2010%200%200%201%208%204l6%209h8a10%2010%200%200%201%2010%2010v55a10%2010%200%200%201-10%2010H70a10%2010%200%200%201-10-10Z%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2288%22%20r%3D%2220%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="Foto rapat evaluasi program kerja divisi">
+      <img class="photo-slot" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20150%22%3E%3Crect%20width%3D%22200%22%20height%3D%22150%22%20fill%3D%22%231a1a22%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23555b6e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M60%2055a10%2010%200%200%201%2010-10h8l6-9a10%2010%200%200%201%208-4h16a10%2010%200%200%201%208%204l6%209h8a10%2010%200%200%201%2010%2010v55a10%2010%200%200%201-10%2010H70a10%2010%200%200%201-10-10Z%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2288%22%20r%3D%2220%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="Foto dokumentasi laporan bulanan riset internal">
+      <img class="photo-slot" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20150%22%3E%3Crect%20width%3D%22200%22%20height%3D%22150%22%20fill%3D%22%231a1a22%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23555b6e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M60%2055a10%2010%200%200%201%2010-10h8l6-9a10%2010%200%200%201%208-4h16a10%2010%200%200%201%208%204l6%209h8a10%2010%200%200%201%2010%2010v55a10%2010%200%200%201-10%2010H70a10%2010%200%200%201-10-10Z%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2288%22%20r%3D%2220%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="Foto kegiatan diskusi internal himpunan mahasiswa statistika">
+    </div>
+  </div>
+
+  <!-- D2: Award & Certificate -->
+  <div class="cert-block">
+    <span class="label">Award &amp; Certificate</span>
+    <div class="cert-groups" id="certGrid"></div>
+  </div>
+
+  <!-- D3: Certificate of Competence (featured) -->
+  <div class="cert-featured">
+    <div class="cert-featured__text">
+      <span class="pill">Certified</span>
+      <h3 class="cert-featured__title">Data Analytics Competence Certificate</h3>
+      <p class="cert-featured__sub">Data Analysis &amp; Business Intelligence</p>
+      <p class="cert-featured__meta">
+        Diterbitkan oleh: Badan Nasional Sertifikasi Profesi<br>
+        Periode: 2025 - 2028
+      </p>
+    </div>
+    <div class="cert-featured__thumb">
+      <img src="assets\images\Nor Umayah BNSP Junior Web Developer.jpeg">
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="footer">
+  <div class="footer__glow" aria-hidden="true"></div>
+  <div class="footer__content">
+    <span class="label">Get In Touch</span>
+    <h2 class="footer__title">LET'S WORK<br>TOGETHER</h2>
+    <div class="footer__links">
+      <a href="mailto:norumayahworks@gmail.com?subject=Kolaborasi%20%2F%20Peluang%20Kerja%20-%20%5BNama%20Anda%5D&body=Halo%20Nor%20Umayah%2C%0A%0A" class="btn">Email</a>
+      <a href="https://www.linkedin.com/in/nor-umayah-811697286" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn</a>
+      <a href="https://github.com/mayonicee" target="_blank" rel="noopener" class="btn btn--ghost">GitHub</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>&copy; 2026 Nor Umayah. All rights reserved.</span>
+  </div>
+</footer>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="project-modal" id="projectModal" aria-hidden="true">
+  <div class="project-modal__backdrop" data-modal-close></div>
+  <div class="project-modal__panel project-modal__panel--project" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="project-modal__grid">
+      <div class="project-modal__frame" id="projectModalFrame">
+        <span class="project-modal__frame-bg" id="projectModalFrameBg" aria-hidden="true"></span>
+        <span class="project-modal__frame-grid" aria-hidden="true"></span>
+      </div>
+
+      <div class="project-modal__info">
+        <span class="pill" id="projectModalBadge"></span>
+        <h3 class="project-modal__title" id="projectModalTitle"></h3>
+        <p class="project-modal__tagline" id="projectModalTagline"></p>
+        <p class="project-modal__desc" id="projectModalDesc"></p>
+        <div class="project-modal__actions">
+          <a href="#" class="btn" id="projectModalLaunch" target="_blank" rel="noopener noreferrer">Launch</a>
+          <a href="#" class="project-modal__icon-link" id="projectModalGlobe" target="_blank" rel="noopener noreferrer" aria-label="Buka live demo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          </a>
+          <a href="#" class="project-modal__icon-link" id="projectModalGithub" target="_blank" rel="noopener noreferrer" aria-label="Buka repository GitHub">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="project-modal__close project-modal__close--bottom" data-modal-close aria-label="Tutup">&times;</button>
+  </div>
+</div>
+
+<!-- CERTIFICATE LIGHTBOX (reuses .project-modal structure/style) -->
+<div class="project-modal" id="certModal" aria-hidden="true">
+  <div class="project-modal__backdrop" data-cert-modal-close></div>
+  <div class="project-modal__panel project-modal__panel--cert" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <button type="button" class="project-modal__close" data-cert-modal-close aria-label="Tutup">&times;</button>
+    <div class="cert-modal__image" id="certModalImage"></div>
+    <h3 class="project-modal__title" id="certModalTitle"></h3>
+    <p class="cert-modal__message" id="certModalMessage" hidden></p>
+    <div class="cert-modal__actions" id="certModalActions" hidden></div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
